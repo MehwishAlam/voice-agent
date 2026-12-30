@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front desk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238c2f5f'/><path d='M9 16h3l2-6 4 12 2-6h3' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/dashboard.css">
+<script type="module" src="/static/dashboard.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1 id="clinic">Front desk</h1>
+  <div class="line" id="line" hidden>
+    <span id="number"></span>
+    <button class="primary" id="talk" type="button" hidden>Talk to Clara</button>
+  </div>
+  <div class="call-controls" id="call-controls" hidden>
+    <span class="pulse" aria-hidden="true"></span>
+    <span id="call-status" role="status"></span>
+    <button type="button" id="mute" aria-pressed="false">Mute</button>
+    <button type="button" id="hang-up" class="stop">Hang up</button>
+  </div>
+</header>
+<p class="notice" id="notice" role="alert" hidden></p>
+
+<main class="desk" id="desk">
+  <section class="index" aria-label="Records">
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Show">
+        <button type="button" data-tab="patients">Patients <span id="patient-count"></span></button>
+        <button type="button" data-tab="calls">Calls <span id="call-count"></span></button>
+      </div>
+      <input id="search" type="search" aria-label="Search" autocomplete="off">
+    </div>
+    <div id="live"></div>
+    <div id="list"></div>
+  </section>
+  <section class="sheet" id="sheet" aria-label="Details" tabindex="-1"></section>
+</main>
+
+<form class="gate" id="gate" hidden>
+  <h2>This clinic’s records are locked</h2>
+  <label for="key">API key</label>
+  <input id="key" type="password" autocomplete="off" required>
+  <button class="primary">Open records</button>
+</form>
+</body>
+</html>
