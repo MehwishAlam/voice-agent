@@ -249,3 +249,15 @@ def test_caller_number_is_offered_only_when_there_is_one(client):
     assert ask(phone_call, first_name="Jane")["calling_from"] == "+14155550132"
     assert "calling_from" not in ask(phone_call, phone_number="4155550132")
     assert "calling_from" not in ask({"id": "from-browser"}, first_name="Jane")
+
+
+def test_erasing_a_call_needs_the_secret_and_leaves_others_alone(client, new_call):
+    first, second = new_call(), new_call()
+    first.hang_up()
+    second.hang_up()
+    assert client.delete(f"/calls/{first.id}").status_code == 401
+
+    secret = {"X-Vapi-Secret": "test-secret"}
+    assert client.delete(f"/calls/{first.id}", headers=secret).status_code == 200
+    assert [c["call_id"] for c in client.get("/calls").json()["data"]] == [second.id]
+    assert client.delete(f"/calls/{first.id}", headers=secret).status_code == 404

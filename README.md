@@ -118,6 +118,7 @@ To test the deployed agent by text, set `VAPI_ASSISTANT_ID` in `.env` and run
 | `GET` | `/patients/{id}/calls` | Transcripts and summaries linked to the patient |
 | `GET` | `/patients/{id}/appointments` | Booked appointments |
 | `GET` | `/calls` | All calls, including those that dropped |
+| `DELETE` | `/calls/{id}` | Permanently erases a call and its transcript. Always needs `X-Vapi-Secret` |
 | `GET` | `/health` | Also checks the database |
 
 Every response is `{ "data": ..., "error": null }` or:
