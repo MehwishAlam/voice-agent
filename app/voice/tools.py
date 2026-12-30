@@ -209,7 +209,12 @@ def run_tool(
 def _progress(call: Call) -> dict[str, Any]:
     if call.updating_patient_id:
         return {"mode": "update", "pending_changes": call.draft}
-    return {"mode": "new", "collected": call.draft, "still_needed": _missing(call)}
+    progress = {"mode": "new", "collected": call.draft, "still_needed": _missing(call)}
+    # Sent only when it is real. Web calls and blocked numbers have none, and the model would
+    # otherwise ask about "the number you're calling from" anyway.
+    if call.caller_number and "phone_number" not in call.draft:
+        progress["calling_from"] = call.caller_number
+    return progress
 
 
 def _missing(call: Call) -> list[str]:

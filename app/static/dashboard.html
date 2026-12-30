@@ -1,52 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="vvd-root">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Front desk</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238c2f5f'/><path d='M9 16h3l2-6 4 12 2-6h3' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23871eff'/><path d='M16 9v14M9 16h14' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
+<!-- Vivid, Vonage's open-source design system: tokens here, components in dashboard.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vonage/vivid@5.34.0/styles/tokens/theme-light.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vonage/vivid@5.34.0/styles/tokens/theme-dark.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vonage/vivid@5.34.0/styles/core/all.css">
 <link rel="stylesheet" href="/static/dashboard.css">
+<script type="module" src="/static/vivid.js"></script>
 <script type="module" src="/static/dashboard.js"></script>
 </head>
 <body>
 <header class="bar">
-  <h1 id="clinic">Front desk</h1>
+  <a class="brand" href="#"><vwc-icon name="hospital-line" size="0"></vwc-icon><h1 id="clinic">Front desk</h1></a>
   <div class="line" id="line" hidden>
     <span id="number"></span>
-    <button class="primary" id="talk" type="button" hidden>Talk to Clara</button>
+    <vwc-button id="talk" label="Talk to Clara" icon="microphone-line" appearance="filled" connotation="cta" shape="pill" hidden></vwc-button>
   </div>
   <div class="call-controls" id="call-controls" hidden>
     <span class="pulse" aria-hidden="true"></span>
     <span id="call-status" role="status"></span>
-    <button type="button" id="mute" aria-pressed="false">Mute</button>
-    <button type="button" id="hang-up" class="stop">Hang up</button>
+    <vwc-button id="mute" label="Mute" icon="mic-mute-line" appearance="outlined" shape="pill"></vwc-button>
+    <vwc-button id="hang-up" label="Hang up" appearance="filled" connotation="alert" shape="pill"></vwc-button>
   </div>
 </header>
 <p class="notice" id="notice" role="alert" hidden></p>
 
 <main class="desk" id="desk">
   <section class="index" aria-label="Records">
-    <div class="tools">
-      <div class="tabs" role="group" aria-label="Show">
-        <button type="button" data-tab="patients">Patients <span id="patient-count"></span></button>
-        <button type="button" data-tab="calls">Calls <span id="call-count"></span></button>
-      </div>
-      <input id="search" type="search" aria-label="Search" autocomplete="off">
-    </div>
     <div id="live"></div>
-    <div id="list"></div>
+    <div class="find">
+      <vwc-text-field id="search" type="search" icon="search-line" aria-label="Search" placeholder="Search name or phone" autocomplete="off"></vwc-text-field>
+    </div>
+    <vwc-tabs id="tabs" activeid="patients" connotation="cta" tabs-layout="stretch" gutters="none">
+      <vwc-tab id="patients" label="Patients"></vwc-tab>
+      <vwc-tab id="calls" label="Calls"></vwc-tab>
+      <vwc-tab-panel id="patients-panel"><div id="patient-list"></div></vwc-tab-panel>
+      <vwc-tab-panel id="calls-panel"><div id="call-list"></div></vwc-tab-panel>
+    </vwc-tabs>
   </section>
   <section class="sheet" id="sheet" aria-label="Details" tabindex="-1"></section>
 </main>
 
 <form class="gate" id="gate" hidden>
+  <vwc-icon name="lock-line" size="2"></vwc-icon>
   <h2>This clinic’s records are locked</h2>
-  <label for="key">API key</label>
-  <input id="key" type="password" autocomplete="off" required>
-  <button class="primary">Open records</button>
+  <vwc-text-field id="key" type="password" label="API key" autocomplete="off"></vwc-text-field>
+  <vwc-button id="unlock" label="Open records" appearance="filled" connotation="cta"></vwc-button>
 </form>
 </body>
 </html>

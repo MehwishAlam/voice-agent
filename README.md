@@ -33,7 +33,7 @@ REST clients, dashboard ──> app/api ──> app/services ──> app/models 
 | `app/voice/tools.py` | Conversation logic: drafts, saving, returning callers, booking |
 | `app/services/` | Data access shared by the REST API and the agent |
 | `app/api/` | HTTP routes, API key check, error envelope |
-| `app/static/` | Dashboard, in plain HTML, CSS and JavaScript with no build step |
+| `app/static/` | Dashboard in plain HTML and JavaScript, built with [Vivid](https://vivid.vonage.com), Vonage's design system. No build step |
 | `scripts/` | Provision Vapi, chat with the agent by text, add seed data |
 
 ### The main design decision: the server owns the state
@@ -54,7 +54,7 @@ commits the draft. As a result:
 |---|---|
 | **Vapi** | Handles telephony, interruptions and streaming audio, so the time went into the conversation and the data. It also issues a U.S. number |
 | **GPT-4.1** | A non-reasoning model with dependable tool calling, which suits a live call. Can be changed with an env variable |
-| **Deepgram Nova-3, `multi`** | Transcribes English and Spanish in one call, with no language menu |
+| **Deepgram Flux, multilingual** | Hears English and Spanish in one call, with no language menu. Nova-3 `multi` could not be limited to those two, and heard accented English as Hindi in a test call |
 | **FastAPI and Pydantic** | Typed validation, and API documentation for free |
 | **SQLAlchemy** | The same code runs on SQLite locally and Postgres in production |
 

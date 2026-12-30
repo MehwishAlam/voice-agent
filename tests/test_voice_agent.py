@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy.exc import OperationalError
 
 from app.services import patients
-from app.voice.assistant import build_assistant
+from app.voice.assistant import build_assistant, build_tools
 from app.voice.tools import TOOLS
 from tests.conftest import PATIENT
 
@@ -231,3 +231,21 @@ def test_assistant_offers_exactly_the_tools_the_server_implements():
     assert assistant["server"]["url"] == "https://example.com/webhooks/vapi"
     prompt = assistant["model"]["messages"][0]["content"]
     assert "$" not in prompt and all(name in prompt for name in TOOLS)
+
+
+def test_every_tool_overrides_the_default_filler_phrase():
+    for tool in build_tools({"url": "https://example.test"}):
+        assert tool["messages"][0]["type"] == "request-start"
+
+
+def test_caller_number_is_offered_only_when_there_is_one(client):
+    def ask(call: dict, **answers) -> dict:
+        tool_call = {"id": "t1", "function": {"name": "save_answers", "arguments": answers}}
+        body = {"message": {"type": "tool-calls", "call": call, "toolCallList": [tool_call]}}
+        reply = client.post("/webhooks/vapi", json=body, headers={"X-Vapi-Secret": "test-secret"})
+        return json.loads(reply.json()["results"][0]["result"])
+
+    phone_call = {"id": "by-phone", "customer": {"number": "+14155550132"}}
+    assert ask(phone_call, first_name="Jane")["calling_from"] == "+14155550132"
+    assert "calling_from" not in ask(phone_call, phone_number="4155550132")
+    assert "calling_from" not in ask({"id": "from-browser"}, first_name="Jane")

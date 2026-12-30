@@ -182,7 +182,7 @@ def test_database_constraints_hold_without_the_app_layer(client, bad):
 def test_dashboard_and_its_assets_are_served(client):
     page = client.get("/")
     assert page.status_code == 200
-    for asset in ("dashboard.css", "dashboard.js", "browser-call.js"):
+    for asset in ("dashboard.css", "dashboard.js", "browser-call.js", "vivid.js"):
         assert client.get(f"/static/{asset}").status_code == 200
 
 

@@ -52,7 +52,7 @@ export function setUpBrowserCalls(config, notify) {
   $("talk").addEventListener("click", async () => {
     notify(null);
     muted = false;
-    $("mute").setAttribute("aria-pressed", "false");
+    $("mute").setAttribute("label", "Mute");
     show("Connecting");
     try {
       vapi ??= await connect();
@@ -65,7 +65,7 @@ export function setUpBrowserCalls(config, notify) {
     if (!timer) return;
     muted = !muted;
     vapi.setMuted(muted);
-    $("mute").setAttribute("aria-pressed", String(muted));
+    $("mute").setAttribute("label", muted ? "Unmute" : "Mute");
   });
   $("hang-up").addEventListener("click", () => { vapi?.stop(); ended(); });
 }

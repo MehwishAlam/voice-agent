@@ -63,9 +63,12 @@ def _tool(
                 "required": required or [],
             },
         },
-        # Without a delay message, a slow request is dead air on the phone.
-        "messages": messages
-        or [_say("request-response-delayed", "One moment.", "Un momento.", 2500)],
+        # An empty start message turns off Vapi's default "Hold on a sec", which it would say
+        # after every answer. The delay message still covers a request that really is slow.
+        "messages": [
+            {"type": "request-start", "content": ""},
+            *(messages or [_say("request-response-delayed", "One moment.", "Un momento.", 2500)]),
+        ],
     }
 
 
@@ -87,8 +90,9 @@ def build_tools(server: dict[str, Any]) -> list[dict[str, Any]]:
         _tool(
             server,
             "save_answers",
-            "Check and remember details the caller just gave or corrected. Call it as soon as you "
-            "hear any. Returns problems to fix, everything collected, and what is still needed.",
+            "Check and remember details the caller just gave or corrected. Call it after every "
+            "answer, before you speak. Returns problems to fix, everything collected, and what is "
+            "still needed.",
             _ANSWER_PROPERTIES,
         ),
         _tool(
@@ -137,7 +141,20 @@ def build_tools(server: dict[str, Any]) -> list[dict[str, Any]]:
             {"slot_id": {"type": "string", "description": "A key from list_appointment_slots"}},
             ["slot_id"],
         ),
-        {"type": "endCall"},
+        # Blocking, so that the line does not close halfway through the goodbye.
+        {
+            "type": "endCall",
+            "messages": [
+                {
+                    **_say(
+                        "request-start",
+                        "Thanks for calling. Take care, and goodbye!",
+                        "Gracias por llamar. ¡Cuídese, y hasta luego!",
+                    ),
+                    "blocking": True,
+                }
+            ],
+        },
     ]
 
 
@@ -162,16 +179,16 @@ def build_assistant(
         "model": {
             "provider": llm_provider,
             "model": llm_model,
-            "temperature": 0.4,
+            "temperature": 0.2,
             "messages": [{"role": "system", "content": system_prompt(clinic_name, timezone)}],
             "tools": build_tools(server),
         },
-        # "multi" transcribes English and Spanish in the same call, so no language menu.
+        # Hears English and Spanish in the same call, so no language menu. Nova-3 "multi" cannot be
+        # limited to two languages, and it transcribed accented English as Hindi.
         "transcriber": {
             "provider": "deepgram",
-            "model": "nova-3",
-            "language": "multi",
-            "numerals": True,
+            "model": "flux-general-multi",
+            "languages": ["en", "es"],
         },
         "voice": {"provider": "vapi", "voiceId": "Clara", "version": 2, "language": "auto"},
         "startSpeakingPlan": {
