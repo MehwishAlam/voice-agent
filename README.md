@@ -6,8 +6,8 @@ The records are available through a REST API and a small dashboard.
 
 | | |
 |---|---|
-| **Phone number** | _TODO: add after provisioning_ |
-| **API base URL** | _TODO: add after deploying_ (interactive docs at `/docs`) |
+| **Phone number** | **+1 (843) 892-1530** (U.S. callers only; see the dashboard for a browser call) |
+| **API base URL** | https://voice-agent-rosy-omega.vercel.app ([interactive docs](https://voice-agent-rosy-omega.vercel.app/docs)) |
 | **Dashboard** | The base URL itself. It also has a call button for anyone who cannot dial a U.S. number |
 
 Please use fictional details only.
